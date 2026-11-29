@@ -9,13 +9,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "herdr-symphony";
-  version = "0-unstable-2026-11-20";
+  version = "0-unstable-2026-11-30";
 
   src = fetchFromGitHub {
     owner = "yutakobayashidev";
     repo = "herdr-symphony";
-    rev = "bd67ade38c70df25fbb3516238671f4ca8844d20";
-    hash = "sha256-NONumqejzxwjqLCJm+sBkKA/reVbprV/6/SJzB9xBI8=";
+    rev = "881353a9d042c080871ea75d55ba5c5352ada79f";
+    hash = "sha256-3aSN//Of4MHanw5HxXhVKPJSlEzeqTc9BQ6tBhXju94=";
   };
 
   nodeModules = stdenvNoCC.mkDerivation {
