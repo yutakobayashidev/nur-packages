@@ -6,14 +6,17 @@
   stdenv,
 }:
 
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation rec {
   pname = "beeper-server";
-  version = "4.3.149";
+  version = "4.3.373";
 
   src = fetchurl {
-    url = "https://beeper-desktop.download.beeper.com/builds/beeper-server-nightly-4.3.149-linux-x64.tar.gz";
-    hash = "sha512-F2nWMVucMn6lOiBlmnACu1MUxCgbvdZvhAl1cZwaiYY6tl5eUe6+r2RA8jsnJccCpe3wsBXHk3vcLFZXaMIrVA==";
+    url = "https://beeper-desktop.download.beeper.com/builds/beeper-server-nightly-${version}-linux-x64.tar.gz";
+    hash = "sha512-tcAuqp0nTByLsDYqbBrkozz36mPFblSUE3O/8jXpCbwTgIurLBYNBJ6Uuv/b3FqzmWImaemlOr6qCD/GyOdLcg==";
   };
+
+  # The nightly tarball wraps the binary in a versioned directory.
+  sourceRoot = "beeper-server-nightly-${version}-linux-x64";
 
   nativeBuildInputs = [ autoPatchelfHook ];
   buildInputs = [ stdenv.cc.cc.lib ];
