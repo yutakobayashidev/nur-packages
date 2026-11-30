@@ -18,7 +18,7 @@
     hash = "sha256-9l5b7E0keb+2umcfbdSWaE6ROYyFtQX5fydibBQVfY4=";
   };
 
-  npmDepsHash = "sha256-BCA9T15HHX89gdhWHEfCAjMJdDK6Dfr4zWxSGKs7TTs=";
+  npmDepsHash = "sha256-7nHuWogRJPVRC8I8s/F1UkhT1uN5kehZ69cF3blg1Sc=";
   npmFlags = [ "--ignore-scripts" ];
   # Optional framework peers include test tooling and prebuilt native addons.
   # The server's supported providers are declared as direct dependencies.
