@@ -14,8 +14,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "yutakobayashidev";
     repo = "herdr-symphony";
-    rev = "a6f2736da3af6e327a9ffa800416aa72e926153e";
-    hash = "sha256-kCpWfaXi1nK8JGNkObOGMFuXHEQ5R1bYMjhu8LRynVY=";
+    rev = "c610c95b4097fa5745e97e288250914f97089123";
+    hash = "sha256-KAMr4Uo13iuA/m/2Qw2k5C6x2USArUqBwovSPl0yfIM=";
   };
 
   nodeModules = stdenvNoCC.mkDerivation {
@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     dontFixup = true;
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
-    outputHash = "sha256-dyVrjJIUEh/98q0Vf+Fo/QrAtR60/kW/6e+R0tQKnZ0=";
+    outputHash = "sha256-2sTlWq0x4gtJJUjLQ/tdq2A7y11zVzeXuCoTfov2avU=";
   };
 
   nativeBuildInputs = [ bun makeWrapper ];
