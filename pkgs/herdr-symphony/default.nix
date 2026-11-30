@@ -14,8 +14,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "yutakobayashidev";
     repo = "herdr-symphony";
-    rev = "881353a9d042c080871ea75d55ba5c5352ada79f";
-    hash = "sha256-3aSN//Of4MHanw5HxXhVKPJSlEzeqTc9BQ6tBhXju94=";
+    rev = "a6f2736da3af6e327a9ffa800416aa72e926153e";
+    hash = "sha256-kCpWfaXi1nK8JGNkObOGMFuXHEQ5R1bYMjhu8LRynVY=";
   };
 
   nodeModules = stdenvNoCC.mkDerivation {
