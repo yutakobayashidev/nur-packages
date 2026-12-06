@@ -5,7 +5,7 @@
 }:
 let
   inherit (stdenv.hostPlatform) system;
-  version = "0.28.0";
+  version = "0.50.0";
   target =
     {
       "x86_64-linux" = "linux-x64";
@@ -14,7 +14,7 @@ let
     .${system};
   hash =
     {
-      "x86_64-linux" = "sha256-Zl1hHocfLKoc5Qg1dBLPhlXHkVEaj2/5m8YfkkPS3SI=";
+      "x86_64-linux" = "sha256-2EEfGSeWGGTbcBZIEtRJ1ZmPGxb+7KdTBKJrX/DTa38=";
       "aarch64-darwin" = "sha256-NrOObFOtPWP5rZViugeoZaSjiSHtJpvNEQ/lAB46B6M=";
     }
     .${system};
