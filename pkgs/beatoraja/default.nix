@@ -31,16 +31,19 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = if overrideDerivation != null then overrideDerivation.pname else "beatoraja";
 
-  beatorajaVersion = "0.8.8";
+  beatorajaVersion = "0.8.9";
   version =
     if overrideDerivation != null then
       overrideDerivation.version
     else
       finalAttrs.beatorajaVersion;
 
+  # The site serves only the latest release, under /download/beatoraja/<version>/.
+  # Its old /download/beatoraja<version>-modernchic.zip paths return 404.
   src = fetchurl {
-    url = "https://www.mocha-repository.info/download/beatoraja${finalAttrs.beatorajaVersion}-modernchic.zip";
-    hash = "sha256-yJwokOldNCUdvPtXqy1OL2ESGp446/aZBQevetGlp7Q=";
+    url = "https://www.mocha-repository.info/download/beatoraja/${finalAttrs.beatorajaVersion}/modernchic";
+    name = "beatoraja${finalAttrs.beatorajaVersion}-modernchic.zip";
+    hash = "sha256-FPLaUl8SFg2eCH0KktArtBBq3JL5ZLEcmna0A+1ezIQ=";
   };
 
   sourceRoot = ".";
@@ -67,8 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preUnpack
 
     unzip -qq -o $src
-    mv beatoraja${finalAttrs.beatorajaVersion}-modernchic/* .
-    rmdir beatoraja${finalAttrs.beatorajaVersion}-modernchic
+    mv beatoraja${finalAttrs.beatorajaVersion}-full/* .
+    rmdir beatoraja${finalAttrs.beatorajaVersion}-full
 
     ${
       if overrideDerivation != null then
