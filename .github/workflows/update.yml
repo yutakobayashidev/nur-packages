@@ -2,14 +2,24 @@ name: Update packages
 
 on:
   schedule:
-    # 04:17 JST. The result is built overnight and merged before the day starts.
+    # 04:17 JST every day: package versions.
     - cron: 17 19 * * *
+    # 03:47 JST on Sunday: flake.lock, which decides the nixpkgs CI builds against.
+    - cron: 47 18 * * 6
   workflow_dispatch:
+    inputs:
+      target:
+        description: What to update
+        type: choice
+        options:
+          - packages
+          - flake-lock
+        default: packages
 
 permissions: {}
 
 concurrency:
-  group: update-packages
+  group: update-${{ github.event.schedule || inputs.target }}
   cancel-in-progress: false
 
 jobs:
@@ -22,6 +32,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      target: ${{ steps.target.outputs.target }}
       has-updates: ${{ steps.export.outputs.has-updates }}
     steps:
       - uses: actions/checkout@v7.0.1
@@ -30,18 +41,43 @@ jobs:
       - uses: nixbuild/nix-quick-install-action@v35
         with:
           github_access_token: ${{ github.token }}
-      - name: Update packages
+      - name: Decide what to update
+        id: target
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SUMMARY_FILE: ${{ runner.temp }}/update/summary.md
+          SCHEDULE: ${{ github.event.schedule }}
+          REQUESTED: ${{ inputs.target }}
         run: |
+          if [ "$SCHEDULE" = '47 18 * * 6' ] || [ "$REQUESTED" = flake-lock ]; then
+            echo "target=flake-lock" >> "$GITHUB_OUTPUT"
+          else
+            echo "target=packages" >> "$GITHUB_OUTPUT"
+          fi
           mkdir -p "$RUNNER_TEMP/update/patches"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          nix shell --inputs-from . nixpkgs#nix-update nixpkgs#jq --command ./scripts/update-packages.sh
-          cat "$SUMMARY_FILE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Update packages
+        if: steps.target.outputs.target == 'packages'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SUMMARY_FILE: ${{ runner.temp }}/update/summary.md
+        run: nix shell --inputs-from . nixpkgs#nix-update nixpkgs#jq --command ./scripts/update-packages.sh
+      - name: Update flake.lock
+        if: steps.target.outputs.target == 'flake-lock'
+        env:
+          SUMMARY_FILE: ${{ runner.temp }}/update/summary.md
+        run: |
+          nix flake update --commit-lock-file
+          {
+            echo "## flake.lock update"
+            echo
+            echo '```'
+            git log --format=%b "$GITHUB_SHA..HEAD"
+            echo '```'
+          } > "$SUMMARY_FILE"
       - name: Export the update commits as patches
         id: export
+        env:
+          SUMMARY_FILE: ${{ runner.temp }}/update/summary.md
         run: |
           git format-patch --quiet --output-directory "$RUNNER_TEMP/update/patches" "$GITHUB_SHA..HEAD"
           if [ -n "$(ls -A "$RUNNER_TEMP/update/patches")" ]; then
@@ -49,10 +85,11 @@ jobs:
           else
             echo "has-updates=false" >> "$GITHUB_OUTPUT"
           fi
+          cat "$SUMMARY_FILE" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4.6.2
         if: steps.export.outputs.has-updates == 'true'
         with:
-          name: package-updates
+          name: updates
           path: ${{ runner.temp }}/update
           retention-days: 3
           if-no-files-found: error
@@ -69,7 +106,7 @@ jobs:
       # Octo STS exchanges this job's OIDC token for the bot's token.
       id-token: write
     env:
-      BRANCH: update/packages
+      TARGET: ${{ needs.update.outputs.target }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -77,19 +114,19 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4.3.0
         with:
-          name: package-updates
+          name: updates
           path: ${{ runner.temp }}/update
-      - name: Apply the patches
+      - name: Check the patches
         run: |
           # The patches were written by a job that ran upstream code. Accept
-          # them only if they stay inside pkgs/.
+          # only the paths this kind of update is allowed to change.
           shopt -s nullglob
           for patch in "$RUNNER_TEMP"/update/patches/*.patch; do
             while IFS=$'\t' read -r _ _ path; do
-              case "$path" in
-                pkgs/*) ;;
+              case "$TARGET:$path" in
+                packages:pkgs/* | flake-lock:flake.lock) ;;
                 *)
-                  echo "::error::$(basename "$patch") changes $path, outside pkgs/"
+                  echo "::error::$(basename "$patch") changes $path, which a $TARGET update may not touch"
                   exit 1
                   ;;
               esac
@@ -106,22 +143,28 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           APP_SLUG: yuta-octo-sts
         run: |
+          case "$TARGET" in
+            packages) title='chore(deps): update packages' ;;
+            flake-lock) title='chore(deps): update flake.lock' ;;
+          esac
+          branch="update/$TARGET"
+
           bot_id="$(gh api "users/${APP_SLUG}[bot]" --jq .id)"
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
           git am "$RUNNER_TEMP"/update/patches/*.patch
-          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
-          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/update/summary.md"
+
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$branch"
+          if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/update/summary.md"
           else
-            gh pr create --base main --head "$BRANCH" \
-              --title 'chore(deps): update packages' \
+            gh pr create --base main --head "$branch" --title "$title" \
               --body-file "$RUNNER_TEMP/update/summary.md"
           fi
           # Without required checks, --auto would merge at once, before any
           # build. Reserve the merge only where the repository enforces them.
           if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .allow_auto_merge)" = true ]; then
-            gh pr merge "$BRANCH" --auto --merge
+            gh pr merge "$branch" --auto --merge
           else
             echo "::notice::Auto-merge is disabled for this repository; merge the pull request by hand."
           fi
