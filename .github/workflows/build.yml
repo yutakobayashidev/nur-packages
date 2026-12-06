@@ -16,7 +16,7 @@ jobs:
     # A full build takes about 35 minutes on a warm cache and 90 on a cold one.
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # Build against the nixpkgs revision in flake.lock, so a nixpkgs change
