@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "ghidra-cli";
-  version = "0.10.3-unstable-2026-11-04";
+  version = "0.10.3";
 
   src = fetchFromGitHub {
     owner = "toratako";
