@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "man-pages-ja";
-  version = "20251017";
+  version = "20261115";
 
   src = fetchurl {
     url = "https://github.com/linux-jm/manual/releases/download/v${version}/man-pages-ja-${version}.tar.gz";
-    sha256 = "sha256-oSWAYYJ1DF+PaDTgh2UDzjrblNNzAS0kk4sEPTQ59hw=";
+    sha256 = "sha256-a+z2Wv4zCPUVbky23/xCEu/tiTY15w8f18I+uGYJKgc=";
   };
 
   nativeBuildInputs = [ perl ];
