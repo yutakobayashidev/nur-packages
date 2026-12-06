@@ -69,7 +69,6 @@ in
   cucumber-language-server = pkgs.callPackage ./pkgs/cucumber-language-server { };
   difit = pkgs.callPackage ./pkgs/difit { };
   fennel-ls = pkgs.callPackage ./pkgs/fennel-ls { };
-  flare-social = pkgs.callPackage ./pkgs/flare-social { };
   gctx = pkgs.callPackage ./pkgs/gctx { };
   gh-actions-language-server = pkgs.callPackage ./pkgs/gh-actions-language-server { };
   ghidra-cli = pkgs.callPackage ./pkgs/ghidra-cli { };
@@ -80,12 +79,10 @@ in
   grafana-calendar-heatmap = pkgs.callPackage ./pkgs/grafana-calendar-heatmap { };
   herdr-symphony = pkgs.callPackage ./pkgs/herdr-symphony { };
   homeassistant-petkit = pkgs.callPackage ./pkgs/homeassistant-petkit { };
-  headroom-ai = pkgs.callPackage ./pkgs/headroom-ai { };
   jj-desc = pkgs.callPackage ./pkgs/jj-desc { };
   inherit jportaudio;
   lazydsh = pkgs.callPackage ./pkgs/lazydsh { };
   katasu = pkgs.callPackage ./pkgs/katasu { };
-  keifu = pkgs.callPackage ./pkgs/keifu { };
   kohaku-cli = pkgs.callPackage ./pkgs/kohaku-cli { };
   man-pages-ja = pkgs.callPackage ./pkgs/man-pages-ja { };
   clinicaltrialsgov-mcp-server = pkgs.callPackage ./pkgs/clinicaltrialsgov-mcp-server { };

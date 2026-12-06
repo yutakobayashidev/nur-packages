@@ -13,6 +13,9 @@ permissions:
 jobs:
   tests:
     strategy:
+      # One broken package or channel must not stop the others from being
+      # built and cached.
+      fail-fast: false
       matrix:
         nixPath:
           - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixpkgs-unstable.tar.gz
@@ -36,4 +39,4 @@ jobs:
             -I nixpkgs="$(nix-instantiate --find-file nixpkgs)" \
             -I "$PWD"
       - name: Build nix packages
-        run: nix shell -f '<nixpkgs>' nix-build-uncached -c nix-build-uncached ci.nix -A cacheOutputs
+        run: nix shell -f '<nixpkgs>' nix-build-uncached -c nix-build-uncached -build-flags '--keep-going' ci.nix -A cacheOutputs
