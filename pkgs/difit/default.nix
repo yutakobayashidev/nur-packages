@@ -10,13 +10,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "difit";
-  version = "4.0.3";
+  version = "5.0.12";
 
   src = fetchFromGitHub {
     owner = "yoshiko-pg";
     repo = "difit";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-FXxHxujI1hM0LmWm+y9dFiQdtU9GmQmwrbDsegGlSwk=";
+    hash = "sha256-1EoC5t+8KjNmwKg5lFLig26tzCnp2byhkeGjctVdRls=";
   };
 
   nativeBuildInputs = [
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
-    hash = "sha256-SNusjLuzr1zJu0UD1iD5N+R4PnxL+53hYx7IWi0gCbU=";
+    hash = "sha256-PLV82tBaOX7hDxRcV2owulK4EslaEcJGM1N1uuEQei8=";
     fetcherVersion = 4;
   };
 
