@@ -12,20 +12,20 @@ permissions:
   id-token: write
 jobs:
   tests:
-    strategy:
-      # One broken package or channel must not stop the others from being
-      # built and cached.
-      fail-fast: false
-      matrix:
-        nixPath:
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixpkgs-unstable.tar.gz
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-unstable.tar.gz
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.05.tar.gz
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      # Build against the nixpkgs revision in flake.lock, so a nixpkgs change
+      # reaches main only through a lock update whose pull request ran this job.
+      - name: Read the locked nixpkgs revision
+        id: nixpkgs
+        run: |
+          rev="$(jq -er '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' flake.lock)"
+          echo "nix-path=nixpkgs=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_OUTPUT"
       - name: Setup nix
         uses: ./.github/actions/setup-nix
+        with:
+          nix-path: ${{ steps.nixpkgs.outputs.nix-path }}
       - name: Show nixpkgs version
         run: nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
       - name: Check evaluation
