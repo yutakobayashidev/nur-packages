@@ -7,3 +7,15 @@
 
 codex-security: --use-update-script
 jportaudio: --use-update-script
+
+# These vendor package-lock.json. A new version needs a new lock file, or
+# npm cannot resolve the dependencies (nxapi: ENOTCACHED, oracle: ETARGET).
+clinicaltrialsgov-mcp-server: --generate-lockfile
+crossref-mcp-server: --generate-lockfile
+dsh-codex-subscription: --generate-lockfile
+katasu: --generate-lockfile
+lazydsh: --generate-lockfile
+nxapi: --generate-lockfile
+openalex-mcp-server: --generate-lockfile
+oracle: --generate-lockfile
+pubmed-mcp-server: --generate-lockfile
