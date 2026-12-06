@@ -9,7 +9,7 @@
 
 (buildNpmPackage.override { nodejs = nodejs_24; }) {
   pname = "openalex-mcp-server";
-  version = "0.11.1";
+  version = "0.11.3";
 
   src = fetchFromGitHub {
     owner = "cyanheads";
@@ -18,7 +18,7 @@
     hash = "sha256-9l5b7E0keb+2umcfbdSWaE6ROYyFtQX5fydibBQVfY4=";
   };
 
-  npmDepsHash = "sha256-7nHuWogRJPVRC8I8s/F1UkhT1uN5kehZ69cF3blg1Sc=";
+  npmDepsHash = "sha256-ONC3noai6Mgdq3O01StrlevE6or+er4IMnXuII0znB0=";
   npmFlags = [ "--ignore-scripts" ];
   # Optional framework peers include test tooling and prebuilt native addons.
   # The server's supported providers are declared as direct dependencies.
