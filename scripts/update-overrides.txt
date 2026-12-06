@@ -1,0 +1,9 @@
+# Per-package settings for scripts/update-packages.sh.
+#
+#   <attribute>: <arguments passed to nix-update>
+#   <attribute>: skip   # why it cannot be updated mechanically
+#
+# A package that is not listed is updated with plain `nix-update --flake`.
+
+codex-security: --use-update-script
+jportaudio: --use-update-script

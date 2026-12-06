@@ -1,0 +1,15 @@
+# Opens and updates the package update pull request.
+# The subject is matched in both forms GitHub issues: name-based, and with the
+# numeric owner and repository IDs embedded. Either way the IDs are pinned, so
+# a renamed or recreated repository cannot reuse this policy.
+# See https://github.com/yutakobayashidev/dotnix/blob/main/docs/octo-sts.md.
+issuer: https://token.actions.githubusercontent.com
+subject_pattern: repo:yutakobayashidev(@91340399)?/nur-packages(@1215159768)?:ref:refs/heads/main
+claim_pattern:
+  repository_owner_id: '91340399'
+  repository_id: '1215159768'
+  job_workflow_ref: yutakobayashidev/nur-packages/\.github/workflows/update\.yml@refs/heads/main
+
+permissions:
+  contents: write
+  pull_requests: write
