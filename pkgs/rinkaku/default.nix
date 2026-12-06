@@ -8,16 +8,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "rinkaku";
-  version = "0.6.19";
+  version = "0.6.27";
 
   src = fetchFromGitHub {
     owner = "hiro-o918";
     repo = "rinkaku";
     rev = "v${version}";
-    hash = "sha256-BDEZXugnRACChflHivNPJ3HVVhUplUA+dxAHxCDrCsc=";
+    hash = "sha256-HxRhNPly4COdjbk8GM56yYRutUzQFV5nH2uuPJnL5qU=";
   };
 
-  cargoHash = "sha256-li4kNMVY1tQPts8+6ja691U0Ge8V29f/DbF0MPaVOMI=";
+  cargoHash = "sha256-LodmF+gCZMbM4/eOkMWs6pUa+9+l0IpLCpP8Cc5iPVA=";
 
   cargoBuildFlags = [ "-p rinkaku" ];
   cargoTestFlags = [ "--workspace" ];

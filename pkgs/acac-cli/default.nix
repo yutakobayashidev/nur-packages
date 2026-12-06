@@ -5,7 +5,7 @@
   fetchurl,
 }:
 let
-  version = "0.2.7";
+  version = "0.3.0";
   sources = {
     aarch64-darwin = {
       name = "acac-darwin-arm64";
@@ -21,7 +21,7 @@ let
     };
     x86_64-linux = {
       name = "acac-linux-x64";
-      hash = "sha256-Gc+aY0zRgTKP3uuUvtrOJmDnRlSsG/egN2FknZMBhA8=";
+      hash = "sha256-EgzgnJM+JYBqSKJfFZCK6oINLKIPe1o3HqA94Ij8IZs=";
     };
   };
 

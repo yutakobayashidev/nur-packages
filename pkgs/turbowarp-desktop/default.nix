@@ -43,11 +43,11 @@
 
 stdenv.mkDerivation rec {
   pname = "turbowarp-desktop";
-  version = "1.16.0";
+  version = "1.17.1";
 
   src = fetchurl {
     url = "https://github.com/TurboWarp/desktop/releases/download/v${version}/TurboWarp-linux-x64-${version}.tar.gz";
-    hash = "sha256-M4snrQkWjikzxnoSpo7M2uoBDoHjIFQ76/JyNGVoV7s=";
+    hash = "sha256-9pGrw1ul8d4U2JRYK0h91/TWPcKG2LOasOm6vCj0Yu0=";
   };
 
   sourceRoot = "TurboWarp-linux-x64-${version}";

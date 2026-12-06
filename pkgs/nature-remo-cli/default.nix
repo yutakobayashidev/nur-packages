@@ -6,13 +6,13 @@
 
 buildGoModule rec {
   pname = "nature-remo-cli";
-  version = "0.3.1";
+  version = "0.3.2";
 
   src = fetchFromGitHub {
     owner = "chroju";
     repo = "nature-remo-cli";
     rev = "v${version}";
-    hash = "sha256-BKu06DudLyfJJKUL1o+VcH2MBoOf4bwliEjBSfa9Ih0=";
+    hash = "sha256-pl7eoTsxzvOMiKjgUJFngPh1wvVxxvQMkJRZz6CSZFI=";
   };
 
   vendorHash = "sha256-4xmvVr//yy74VZ5IvHfL2WkZL6+CPPDD5/mfOuSInV0=";

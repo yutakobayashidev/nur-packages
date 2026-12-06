@@ -5,16 +5,16 @@
 }:
 buildGoModule rec {
   pname = "ghtkn";
-  version = "0.2.5-2";
+  version = "4.0.1-0";
 
   src = fetchFromGitHub {
     owner = "suzuki-shunsuke";
     repo = "ghtkn";
     rev = "v${version}";
-    hash = "sha256-L3YPcx3sCbRSPqAzJrGfcADJ1835lBjajFKQmVTnnRs=";
+    hash = "sha256-rHpO7+4yN9RM87FF41OzwyVswYJ3dEYWb9wfj537AoY=";
   };
 
-  vendorHash = "sha256-Q5AXbxsxP4VIbLDa+9BnsGjLLn0Rso3y7hniK6ASoRg=";
+  vendorHash = "sha256-01aumTd6UjZyfjP9lxNSuT9Cd600o1cmcqM31UwB0vw=";
 
   meta = with lib; {
     description = "CLI tool for triggering GitHub Actions workflows";
