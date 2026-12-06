@@ -8,14 +8,14 @@ buildNpmPackage rec {
   pname = "nxapi";
   # The upstream remote config disables authentication for obsolete Coral protocols.
   # https://github.com/samuelthomas2774/nxapi/issues/147
-  version = "1.6.1-next.257";
+  version = "1.6.1";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/nxapi/-/nxapi-${version}.tgz";
-    hash = "sha256-OGrnT27G8EUNtqxTpM7KJ0HAYr4JOhbX8jv+0Bpu4Oo=";
+    hash = "sha256-xDJ/s6jYgU4SCeqknCUm9avo5QHjExha1OZfWIXS7TU=";
   };
 
-  npmDepsHash = "sha256-rcJ5jow6Fm17noQHJzD1u9HaTNaCSAXLcZ58nE8ehRY=";
+  npmDepsHash = "sha256-czcCW2SnTSZJtZ01NRfOBjSiQ4JnIzqfWb5LkapZlQ8=";
 
   dontNpmBuild = true;
 
