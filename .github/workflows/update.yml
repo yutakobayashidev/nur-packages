@@ -28,7 +28,8 @@ jobs:
   # this job gets no write access and hands its result over as patches.
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # Building every updated package takes longer than the update alone.
+    timeout-minutes: 240
     permissions:
       contents: read
     outputs:
@@ -60,6 +61,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SUMMARY_FILE: ${{ runner.temp }}/update/summary.md
+          # Keep an update only if the package still builds. Without this, the
+          # first run committed five broken updates and the pull request's
+          # build failed, holding back the 29 good ones.
+          UPDATE_BUILD: '1'
         run: nix shell --inputs-from . nixpkgs#nix-update nixpkgs#jq --command ./scripts/update-packages.sh
       - name: Update flake.lock
         if: steps.target.outputs.target == 'flake-lock'
