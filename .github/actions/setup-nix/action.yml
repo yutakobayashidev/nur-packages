@@ -1,5 +1,10 @@
 name: Run setup-nix
 description: Set up Nix environment for GitHub Actions
+inputs:
+  nix-path:
+    description: Value for the nix-path setting, which resolves <nixpkgs>
+    required: false
+    default: nixpkgs=channel:nixos-unstable
 runs:
   using: composite
   steps:
@@ -9,7 +14,7 @@ runs:
         github_access_token: ${{ github.token }}
         nix_conf: |
           access-tokens = github.com=${{ github.token }}
-          nix-path = nixpkgs=channel:nixos-unstable
+          nix-path = ${{ inputs.nix-path }}
     - name: Setup niks3
       uses: Mic92/niks3-action@bc010bf9dbc79ec59de6c79b1e7a167977d3978b # v1.0.0
       with:
