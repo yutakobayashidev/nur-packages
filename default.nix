@@ -79,12 +79,10 @@ in
   grafana-calendar-heatmap = pkgs.callPackage ./pkgs/grafana-calendar-heatmap { };
   herdr-symphony = pkgs.callPackage ./pkgs/herdr-symphony { };
   homeassistant-petkit = pkgs.callPackage ./pkgs/homeassistant-petkit { };
-  headroom-ai = pkgs.callPackage ./pkgs/headroom-ai { };
   jj-desc = pkgs.callPackage ./pkgs/jj-desc { };
   inherit jportaudio;
   lazydsh = pkgs.callPackage ./pkgs/lazydsh { };
   katasu = pkgs.callPackage ./pkgs/katasu { };
-  keifu = pkgs.callPackage ./pkgs/keifu { };
   kohaku-cli = pkgs.callPackage ./pkgs/kohaku-cli { };
   man-pages-ja = pkgs.callPackage ./pkgs/man-pages-ja { };
   clinicaltrialsgov-mcp-server = pkgs.callPackage ./pkgs/clinicaltrialsgov-mcp-server { };
