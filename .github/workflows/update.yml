@@ -1,0 +1,127 @@
+name: Update packages
+
+on:
+  schedule:
+    # 04:17 JST. The result is built overnight and merged before the day starts.
+    - cron: 17 19 * * *
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-packages
+  cancel-in-progress: false
+
+jobs:
+  # Runs nix-update, which fetches upstream sources and, for some packages,
+  # runs `npm install` on them. Upstream code can therefore execute here, so
+  # this job gets no write access and hands its result over as patches.
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      has-updates: ${{ steps.export.outputs.has-updates }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: nixbuild/nix-quick-install-action@v35
+        with:
+          github_access_token: ${{ github.token }}
+      - name: Update packages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SUMMARY_FILE: ${{ runner.temp }}/update/summary.md
+        run: |
+          mkdir -p "$RUNNER_TEMP/update/patches"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          nix shell --inputs-from . nixpkgs#nix-update nixpkgs#jq --command ./scripts/update-packages.sh
+          cat "$SUMMARY_FILE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Export the update commits as patches
+        id: export
+        run: |
+          git format-patch --quiet --output-directory "$RUNNER_TEMP/update/patches" "$GITHUB_SHA..HEAD"
+          if [ -n "$(ls -A "$RUNNER_TEMP/update/patches")" ]; then
+            echo "has-updates=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-updates=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4.6.2
+        if: steps.export.outputs.has-updates == 'true'
+        with:
+          name: package-updates
+          path: ${{ runner.temp }}/update
+          retention-days: 3
+          if-no-files-found: error
+
+  # Applies the patches and opens the pull request as yuta-octo-sts[bot], so
+  # that the pull request starts the build and the lint like any other.
+  publish:
+    needs: update
+    if: needs.update.outputs.has-updates == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Octo STS exchanges this job's OIDC token for the bot's token.
+      id-token: write
+    env:
+      BRANCH: update/packages
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          name: package-updates
+          path: ${{ runner.temp }}/update
+      - name: Apply the patches
+        run: |
+          # The patches were written by a job that ran upstream code. Accept
+          # them only if they stay inside pkgs/.
+          shopt -s nullglob
+          for patch in "$RUNNER_TEMP"/update/patches/*.patch; do
+            while IFS=$'\t' read -r _ _ path; do
+              case "$path" in
+                pkgs/*) ;;
+                *)
+                  echo "::error::$(basename "$patch") changes $path, outside pkgs/"
+                  exit 1
+                  ;;
+              esac
+            done < <(git apply --numstat "$patch")
+          done
+      - id: token
+        uses: octo-sts/action@v1.1.1
+        with:
+          domain: sts.yutakobayashi.com
+          scope: ${{ github.repository }}
+          identity: package-update
+      - name: Push the branch and open the pull request
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          APP_SLUG: yuta-octo-sts
+        run: |
+          bot_id="$(gh api "users/${APP_SLUG}[bot]" --jq .id)"
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git am "$RUNNER_TEMP"/update/patches/*.patch
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/update/summary.md"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title 'chore(deps): update packages' \
+              --body-file "$RUNNER_TEMP/update/summary.md"
+          fi
+          # Without required checks, --auto would merge at once, before any
+          # build. Reserve the merge only where the repository enforces them.
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .allow_auto_merge)" = true ]; then
+            gh pr merge "$BRANCH" --auto --merge
+          else
+            echo "::notice::Auto-merge is disabled for this repository; merge the pull request by hand."
+          fi
