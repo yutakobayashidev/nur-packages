@@ -66,6 +66,7 @@ in
   dsh-codex-subscription = pkgs.callPackage ./pkgs/dsh-codex-subscription { };
   continues = pkgs.callPackage ./pkgs/continues { };
   course-cli = pkgs.callPackage ./pkgs/course-cli { };
+  dmmgameplayerfastlauncher = pkgs.callPackage ./pkgs/dmmgameplayerfastlauncher { };
   cucumber-language-server = pkgs.callPackage ./pkgs/cucumber-language-server { };
   difit = pkgs.callPackage ./pkgs/difit { };
   fennel-ls = pkgs.callPackage ./pkgs/fennel-ls { };
