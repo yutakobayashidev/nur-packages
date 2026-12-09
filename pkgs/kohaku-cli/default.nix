@@ -7,7 +7,7 @@
 
 buildNpmPackage {
   pname = "kohaku-cli";
-  version = "0.1.0-unstable-2026-11-01";
+  version = "0.1.12";
 
   src = fetchFromGitHub {
     owner = "kassandraoftroy";
