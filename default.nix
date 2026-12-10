@@ -142,4 +142,5 @@ in
 // pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
   beeper-server = pkgs.callPackage ./pkgs/beeper-server { };
   buzz = pkgs.callPackage ./pkgs/buzz { };
+  sunbird = pkgs.callPackage ./pkgs/sunbird { };
 }
