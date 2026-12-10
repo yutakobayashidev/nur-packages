@@ -5,13 +5,13 @@
 }:
 buildGo126Module rec {
   pname = "bumblebee";
-  version = "0.2.0";
+  version = "0.2.1";
 
   src = fetchFromGitHub {
     owner = "perplexityai";
     repo = "bumblebee";
     rev = "v${version}";
-    hash = "sha256-wX4Jy9fbYCBzpMK3hv7yD6ZcpGxt9qHV2/W6ziTVzKY=";
+    hash = "sha256-vhOSGkdaykNIMfR8ZPGoFmUY8vaKOr+m6QPurcpf2Uk=";
   };
 
   vendorHash = null;
