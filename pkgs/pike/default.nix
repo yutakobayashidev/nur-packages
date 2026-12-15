@@ -5,16 +5,16 @@
 }:
 buildGoModule rec {
   pname = "pike";
-  version = "1.0.17";
+  version = "1.0.18";
 
   src = fetchFromGitHub {
     owner = "JamesWoolfenden";
     repo = "pike";
     rev = "v${version}";
-    hash = "sha256-hc8wHu0XEQ+O97B64Gn+mTLO8s37EhFBhtwn0PDbJjU=";
+    hash = "sha256-xzBp4ePZMvgTNPvqfgmp7RKm5GhVK4s8AKm8UaqX9YA=";
   };
 
-  vendorHash = "sha256-ZoDSx7MhM1YBMSAHqkViQ+ha/S8Tr7b5HSCKuH83Dyg=";
+  vendorHash = "sha256-dH6NFYRC3wsLRw7gDc/qH+J58J4BKYDkatRE+Osoah8=";
 
   proxyVendor = true;
 
