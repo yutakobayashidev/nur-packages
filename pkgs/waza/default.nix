@@ -5,7 +5,7 @@
 }:
 let
   inherit (stdenvNoCC.hostPlatform) system;
-  version = "0.42.8";
+  version = "0.42.9";
   assets = {
     "aarch64-darwin" = {
       name = "waza-darwin-arm64";
@@ -21,7 +21,7 @@ let
     };
     "x86_64-linux" = {
       name = "waza-linux-amd64";
-      hash = "sha256-c8tpSpFC/4HmVpJDksqlm3oFoKW3F/w3gJRw+7tpCjM=";
+      hash = "sha256-5jLngYbA3yIdfaSc/+mT6/iSUNk+5lumZhVCwS/Fxzc=";
     };
   };
   asset = assets.${system} or (throw "unsupported platform for waza: ${system}");
