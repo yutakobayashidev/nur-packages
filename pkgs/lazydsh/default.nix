@@ -8,7 +8,7 @@
 
 buildNpmPackage {
   pname = "lazydsh";
-  version = "0.4.1";
+  version = "0.5.1";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/lazydsh/-/lazydsh-0.2.0.tgz";
@@ -16,7 +16,7 @@ buildNpmPackage {
   };
 
   nodejs = nodejs_24;
-  npmDepsHash = "sha256-OQpi5ad1rsdttNQ05kmRqr/rKwW6sLIl7rMc+7tpc4o=";
+  npmDepsHash = "sha256-k2RQbt3vhF2k6GDdz7/RW1oIzvekVdiWblBJwYlMRko=";
 
   postPatch = ''
     # The registry tarball already contains dist; development tools are unnecessary.
