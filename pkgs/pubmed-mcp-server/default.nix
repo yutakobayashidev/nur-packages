@@ -9,7 +9,7 @@
 
 (buildNpmPackage.override { nodejs = nodejs_24; }) {
   pname = "pubmed-mcp-server";
-  version = "2.12.8";
+  version = "2.12.9";
 
   src = fetchFromGitHub {
     owner = "cyanheads";
@@ -18,7 +18,7 @@
     hash = "sha256-tv2j1imlhkRZxTGQ/zSZg+PHOTWd5cxxvBx4Ux9Gpi8=";
   };
 
-  npmDepsHash = "sha256-FyaKEu7tuMvadANhFIRvaS8vliOy6bYN8ISCJtwxSXw=";
+  npmDepsHash = "sha256-dSRM/AGlEQPkLKTreK7/FUUgjv/WxX33BLjn0Ai3SPM=";
   npmFlags = [ "--ignore-scripts" ];
   # Optional framework peers include test tooling and prebuilt native addons.
   # The server's supported providers are declared as direct dependencies.
