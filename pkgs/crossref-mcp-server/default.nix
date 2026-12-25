@@ -9,7 +9,7 @@
 
 (buildNpmPackage.override { nodejs = nodejs_24; }) {
   pname = "crossref-mcp-server";
-  version = "0.6.1";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "cyanheads";
@@ -18,7 +18,7 @@
     hash = "sha256-ubkkSGLUs96T2ejBxPg+Rdu9SDNb2PBWltfbsyrOGLI=";
   };
 
-  npmDepsHash = "sha256-iPFihi+qEPsgdrpvemlIwy0u8fueya7fDgmTkxzD0Xc=";
+  npmDepsHash = "sha256-iZpasv2nttQuaCMHmXrRh/GPrxAOGbKWvS1W4Jm5GhA=";
   npmFlags = [ "--ignore-scripts" ];
   # Optional framework peers include test tooling and prebuilt native addons.
   # The server's supported providers are declared as direct dependencies.
