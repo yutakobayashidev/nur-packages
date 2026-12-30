@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "mcp-searxng";
-  version = "2.15.0";
+  version = "2.15.1";
 
   src = fetchFromGitHub {
     owner = "ihor-sokoliuk";
     repo = "mcp-searxng";
     rev = "v${version}";
-    hash = "sha256-a/niWAkwTPNInnLA+alP2ypxEZhUw2MG72k6GuJZdSY=";
+    hash = "sha256-1gQFC2wUkCFdSo5nUkxSE5fNaEnpbeXI66VrQVDSfDs=";
   };
 
-  npmDepsHash = "sha256-FFoBLn0K207EbJnC5+Cr7J0KenAmgOrLMoLsMqSyt5c=";
+  npmDepsHash = "sha256-IfK2IoGulNrTdv+Atm913aVFPsax3mtLgoWWP6mz6qg=";
 
   meta = {
     description = "MCP Server for SearXNG";

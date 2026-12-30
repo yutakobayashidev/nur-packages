@@ -9,7 +9,7 @@
 
 (buildNpmPackage.override { nodejs = nodejs_24; }) {
   pname = "clinicaltrialsgov-mcp-server";
-  version = "2.13.0";
+  version = "2.13.1";
 
   src = fetchFromGitHub {
     owner = "cyanheads";
@@ -18,7 +18,7 @@
     hash = "sha256-0whiI3pvWG6+1uwK/g0Es6oX9glT4YP/19Hd+NpOYZc=";
   };
 
-  npmDepsHash = "sha256-vJFDdUtO8c8CTSsF93CdHAxnRXbMYWZ3ZAb2sYsHFF4=";
+  npmDepsHash = "sha256-fvHxkJaPbteZOF06anXn02izc0PXI1jbBes1pONAFTU=";
   npmFlags = [ "--ignore-scripts" ];
   # Optional framework peers include test tooling and prebuilt native addons.
   # The server's supported providers are declared as direct dependencies.
